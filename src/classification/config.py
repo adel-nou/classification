@@ -19,39 +19,36 @@ RUN_PCA_LDA = True
 RUN_PERMUTATION_IMPORTANCE = True
 RUN_TEMPORAL_CHECK = True
 PREVIOUSLY_EVALUATED_TEST_SET = True
-PROJECT_ROOT = Path.cwd() if (Path.cwd() / "config.yaml").exists() else Path(__file__).resolve().parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-
+DATA_CANDIDATES = [
+    "data/H2.csv",                 
+    "data/H2_clean.csv",        
+    "notebooks/data/H2_clean.csv",  
+]
 def find_data_path():
+    """Return the dataset path. H2_DATA_PATH, if set, always wins."""
     override = os.environ.get("H2_DATA_PATH")
     if override:
         path = Path(override).expanduser()
         if not path.is_file():
             raise FileNotFoundError(f"H2_DATA_PATH does not exist: {path}")
         return path
-    candidates = [
-        Path("data/processed/h2_clean_all_columns.csv"),
-        Path("data/H2.csv"),
-        Path("data/H2_clean.csv"), Path("notebooks/data/H2_clean.csv"),
-        Path("H2_clean.csv"), Path.home() / "Downloads" / "H2_clean.csv",
-        PROJECT_ROOT / "data" / "processed" / "h2_clean_all_columns.csv",
-        PROJECT_ROOT / "data" / "H2.csv",
-        PROJECT_ROOT / "data" / "H2_clean.csv",
-        PROJECT_ROOT / "notebooks" / "data" / "H2_clean.csv",
-    ]
-    kaggle_root = Path("/kaggle/input")
-    if kaggle_root.exists():
-        candidates.extend(kaggle_root.glob("**/H2_clean.csv"))
-    found = next((path for path in candidates if path.is_file()), None)
-    if found is None:
-        raise FileNotFoundError("Set H2_DATA_PATH to H2_clean.csv, or place it under data/.")
-    return found
+
+    for relative in DATA_CANDIDATES:
+        path = PROJECT_ROOT / relative
+        if path.is_file():
+            return path
+
+    raise FileNotFoundError(
+        "Data file not found. Put H2.csv under data/ or set H2_DATA_PATH to your CSV."
+    )
 
 
 @lru_cache(maxsize=1)
 def get_output_dir():
     run_id = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-    output_dir = Path("outputs") / f"classification_optuna_{run_id}"
+    output_dir = PROJECT_ROOT / "outputs" / f"classification_optuna_{run_id}"
     output_dir.mkdir(parents=True, exist_ok=False)
     (output_dir / "models").mkdir()
     print("Run outputs:", output_dir.resolve())

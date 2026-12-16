@@ -11,7 +11,7 @@ SCALE_ENCODED = True
 
 def make_model():
     return LogisticRegression(
-        C=1.0, penalty="l2", solver="lbfgs", max_iter=3000,
+        C=1.0, l1_ratio=0.0, solver="lbfgs", max_iter=3000,
         class_weight=None, random_state=RANDOM_STATE,
     )
 

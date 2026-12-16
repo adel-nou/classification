@@ -11,10 +11,14 @@ SCALE_ENCODED = False
 
 def make_model():
     return RandomForestClassifier(
-        n_estimators=250, max_depth=None, min_samples_split=2,
-        min_samples_leaf=2, max_features="sqrt", class_weight=None,
-        random_state=RANDOM_STATE, n_jobs=1,
-    )
+    n_estimators=300,
+    max_depth=15,
+    min_samples_split=10,
+    min_samples_leaf=5,
+    max_features="sqrt",
+    random_state=RANDOM_STATE,
+    n_jobs=-1
+)
 
 
 def train():
