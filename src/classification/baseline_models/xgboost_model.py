@@ -11,12 +11,12 @@ SCALE_ENCODED = False
 
 def make_model():
    return XGBClassifier(
-    n_estimators=400,
+    n_estimators=250,
     max_depth=4,
     learning_rate=0.05,
     min_child_weight=3,
-    subsample=0.85,
-    colsample_bytree=0.85,
+    subsample=0.9,
+    colsample_bytree=0.9,
     reg_lambda=2,
     objective="binary:logistic",
     eval_metric="logloss",
