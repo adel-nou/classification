@@ -1,0 +1,14 @@
+{
+  "default_model": "Logistic Regression Final 050",
+  "explicit_only": true,
+  "thresholds": {
+    "Logistic Regression Final 050": 0.5,
+    "Logistic Regression Baseline 050": 0.5
+  },
+  "input_profiles": {
+    "Logistic Regression Final 050": "logistic_regression",
+    "Logistic Regression Baseline 050": "logistic_regression"
+  },
+  "target": "IsCanceled",
+  "positive_class": 1
+}
