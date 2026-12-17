@@ -27,7 +27,6 @@ DATA_CANDIDATES = [
     "notebooks/data/H2_clean.csv",  
 ]
 def find_data_path():
-    """Return the dataset path. H2_DATA_PATH, if set, always wins."""
     override = os.environ.get("H2_DATA_PATH")
     if override:
         path = Path(override).expanduser()

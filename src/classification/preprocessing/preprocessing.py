@@ -17,49 +17,58 @@ from ..config import N_SPLITS, RANDOM_STATE, TARGET, find_data_path
 from ..utils import display
 
 FEATURE_NOTES = {
-    "Hotel": "Hotel property type; verify availability at booking creation",
-    "LeadTime": "Booking-to-arrival interval; verify its source timestamp",
-    "ArrivalDateYear": "Planned arrival year; assess temporal drift",
-    "ArrivalDateMonth": "Planned arrival month",
-    "ArrivalDateWeekNumber": "Planned arrival week",
-    "ArrivalDateDayOfMonth": "Planned arrival day",
-    "StaysInWeekendNights": "Weekend nights requested at booking",
-    "StaysInWeekNights": "Weekday nights requested at booking",
-    "Adults": "Adult guest count; verify booking-time capture",
-    "Children": "Child guest count; verify booking-time capture",
-    "Babies": "Baby guest count; verify booking-time capture",
-    "Meal": "Meal package selected for booking",
-    "Country": "Guest country; verify capture timing",
+  "LeadTime": "Number of days between booking and arrival",
+    "ArrivalDateYear": "Year of planned arrival",
+    "ArrivalDateMonth": "Month of planned arrival",
+    "ArrivalDateWeekNumber": "Week number of planned arrival",
+    "ArrivalDateDayOfMonth": "Day of planned arrival",
+
+    "StaysInWeekendNights": "Number of weekend nights",
+    "StaysInWeekNights": "Number of weekday nights",
+
+    "Adults": "Number of adult guests",
+    "Children": "Number of children",
+    "Babies": "Number of babies",
+
+    "Meal": "Selected meal package",
+    "Country": "Guest country",
     "MarketSegment": "Booking market segment",
     "DistributionChannel": "Booking distribution channel",
-    "IsRepeatedGuest": "Historical guest indicator; verify history timing",
-    "PreviousCancellations": "Prior cancellations known before this booking",
-    "PreviousBookingsNotCanceled": "Prior completed bookings known before this booking",
-    "ReservedRoomType": "Room type reserved at booking",
-    "AssignedRoomType": "May reflect a post-booking room assignment",
-    "BookingChanges": "May accumulate after booking creation",
-    "DepositType": "Deposit arrangement; verify booking-time value",
-    "Agent": "Agent identifier; high cardinality and timing uncertain",
-    "Company": "Company identifier; high missingness and timing uncertain",
-    "DaysInWaitingList": "Elapsed operational duration; post-booking risk",
-    "CustomerType": "Customer classification; verify booking-time value",
-    "ADR": "Price timing/provenance unverified; sensitivity analysis only",
-    "RequiredCarParkingSpaces": "Excluded per audit; positive values had anomalous zero cancellations",
-    "TotalOfSpecialRequests": "Timing unverified; sensitivity analysis only",
-    "ReservationStatus": "Final outcome status; direct leakage",
-    "ReservationStatusDate": "Outcome date; direct leakage",
-    "total_nights": "Weekend nights + weekday nights; deterministic duplicate",
-    "total_guests": "Adults + Children + Babies; compact party-size feature",
-    "has_children": "Children > 0; deterministic duplicate",
-    "has_company": "Company is present; inherits Company timing risk",
-    "has_agent": "Agent is present; inherits Agent timing risk",
-}
+
+    "IsRepeatedGuest": "Whether the guest has booked before",
+    "PreviousCancellations": "Number of previous canceled bookings",
+    "PreviousBookingsNotCanceled": "Number of previous bookings not canceled",
+
+    "ReservedRoomType": "Room type reserved by the customer",
+    "AssignedRoomType": "Room type assigned to the customer",
+    "BookingChanges": "Number of changes made to the booking",
+    "DepositType": "Deposit arrangement type",
+
+    "Agent": "Travel agency identifier",
+    "Company": "Company identifier",
+    "DaysInWaitingList": "Number of days spent on the waiting list",
+    "CustomerType": "Type of booking customer",
+
+    "ADR": "Average daily rate",
+    "RequiredCarParkingSpaces": "Number of required parking spaces",
+    "TotalOfSpecialRequests": "Number of special requests",
+
+    "ReservationStatus": "Final reservation status",
+    "ReservationStatusDate": "Date of final reservation status",
+
+    # Engineered Features
+    "total_nights": "Total nights = weekend nights + weekday nights",
+    "total_guests": "Total guests = adults + children + babies",
+    "has_children": "Binary indicator of whether children are present",
+    "has_agent": "Binary indicator of whether an agent is present",
+    "has_company": "Binary indicator of whether a company is present",
+    }
 
 POST_BOOKING = [
     "ReservationStatus", "ReservationStatusDate", "AssignedRoomType",
     "BookingChanges", "DaysInWaitingList", "RequiredCarParkingSpaces",
 ]
-UNCERTAIN_TIMING = ["Agent", "Company", "has_agent", "has_company", "ADR", "TotalOfSpecialRequests"]
+UNCERTAIN_TIMING = ["Agent", "Company", "has_agent", "has_company", "ADR", ]
 REDUNDANT_DERIVED = ["total_nights", "has_children"]
 PRIMARY_EXCLUSIONS = set(POST_BOOKING + UNCERTAIN_TIMING + REDUNDANT_DERIVED)
 
@@ -138,7 +147,7 @@ def feature_audit(frame, primary_cols=None):
 def _group_signatures(frame):
     normalized = frame.copy()
     for column in normalized.select_dtypes(include=["object", "string", "category"]).columns:
-        normalized[column] = normalized[column].astype("string").fillna("<MISSING>")
+     normalized[column] = normalized[column].astype("string").fillna("<MISSING>")
     return pd.util.hash_pandas_object(normalized, index=False).astype("uint64").to_numpy()
 
 
