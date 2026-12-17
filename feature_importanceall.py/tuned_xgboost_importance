@@ -5,25 +5,15 @@ import pandas as pd
 from sklearn import metrics
 from sklearn.model_selection import StratifiedKFold, cross_validate
 
-from src.classification.baseline_models.xgboost_model import make_model
+from src.classification.tuned.xgboost_tuned import make_model
 from src.classification.preprocessing.preprocessing import build_pipeline, get_data
 
 # Change these settings here only.
-THRESHOLD = 0.503
+THRESHOLD = 0.50
 DROP_FEATURES = ["ArrivalDateDayOfMonth", "Adults", "Children", "Babies"]
 
 
 # Best completed Optuna trial by CV F1 (trial 3).
-TUNED_PARAMS = {
-    "n_estimators": 200,
-    "max_depth": 4,
-    "learning_rate": 0.0835361075531176,
-    "min_child_weight": 10,
-    "subsample": 0.8166031869068446,
-    "colsample_bytree": 0.7814047095321688,
-    "reg_lambda": 1.0,
-    "reg_alpha": 1.0,
-}
 
 
 def evaluate(model, X, y):
