@@ -1,0 +1,15 @@
+{
+  "LeadTime": 82,
+  "ArrivalDateYear": 2017,
+  "ArrivalDateWeekNumber": 24,
+  "StaysInWeekNights": 2,
+  "Meal": "BB",
+  "Country": "PRT",
+  "MarketSegment": "Online TA",
+  "DistributionChannel": "TA/TO",
+  "PreviousCancellations": 1,
+  "ReservedRoomType": "A",
+  "DepositType": "No Deposit",
+  "CustomerType": "Transient",
+  "TotalOfSpecialRequests": 0
+}

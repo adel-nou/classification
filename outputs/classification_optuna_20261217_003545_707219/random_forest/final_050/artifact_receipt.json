@@ -1,0 +1,7 @@
+{
+  "filename": "random_forest_final_050.joblib",
+  "model_sha256": "9477ed86b2d58a714550002618f007709b20a6d212b93fdd5ef83623e3d925d4",
+  "pipeline_fit_seconds": null,
+  "mean_forest_fold_seconds": 0.8760426599998027,
+  "refit_performed": false
+}

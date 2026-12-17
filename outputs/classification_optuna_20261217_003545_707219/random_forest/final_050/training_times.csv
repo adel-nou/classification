@@ -1,0 +1,7 @@
+Model,Mean_forest_fold_seconds,Full_pipeline_fit_seconds
+Original 21,,
+Compact 13,,
+Regularized 13,1.5664041800017003,
+Unweighted selected 13,1.4680141800025013,
+Previous weighted 13,1.1463377199979732,2.1548139000078663
+Final Focused 1,0.8760426599998027,
